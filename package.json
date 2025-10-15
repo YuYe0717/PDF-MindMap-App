@@ -1,0 +1,74 @@
+{
+  "name": "pdf-mindmap-app",
+  "version": "1.0.0",
+  "description": "PDF转思维导图桌面应用 - 使用AI技术将PDF文档内容转换为可视化思维导图",
+  "main": "dist/main.js",
+  "author": "Your Name",
+  "license": "MIT",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:renderer\" \"npm run dev:main\"",
+    "dev:renderer": "node --max-old-space-size=4096 ./node_modules/vite/bin/vite.js",
+    "dev:main": "tsc -p tsconfig.main.json && electron .",
+    "build": "npm run build:renderer && npm run build:main",
+    "build:renderer": "node --max-old-space-size=4096 ./node_modules/vite/bin/vite.js build",
+    "build:main": "tsc -p tsconfig.main.json",
+    "build:win": "npm run build && electron-builder --win",
+    "build:mac": "npm run build && electron-builder --mac",
+    "build:linux": "npm run build && electron-builder --linux",
+    "start": "electron ."
+  },
+  "dependencies": {
+    "axios": "^1.6.2",
+    "d3": "^7.8.5",
+    "file-saver": "^2.0.5",
+    "html2canvas": "^1.4.1",
+    "markmap-common": "0.15.6",
+    "markmap-lib": "0.15.8",
+    "markmap-view": "0.15.8",
+    "pdf-parse": "^1.1.1",
+    "pdfjs-dist": "^3.11.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.5",
+    "@types/react": "^18.2.45",
+    "@types/react-dom": "^18.2.18",
+    "@vitejs/plugin-react": "^4.2.1",
+    "concurrently": "^8.2.2",
+    "electron": "^28.0.0",
+    "electron-builder": "^24.9.1",
+    "typescript": "^5.3.3",
+    "vite": "^5.0.8",
+    "vite-plugin-electron": "^0.28.0"
+  },
+  "build": {
+    "appId": "com.pdfmindmap.app",
+    "productName": "PDF思维导图",
+    "directories": {
+      "output": "release"
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "build/icon.ico"
+    },
+    "mac": {
+      "target": [
+        "dmg"
+      ],
+      "icon": "build/icon.icns"
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "icon": "build/icon.png"
+    },
+    "files": [
+      "dist/**/*",
+      "package.json"
+    ]
+  }
+}

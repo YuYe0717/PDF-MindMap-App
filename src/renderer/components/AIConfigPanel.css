@@ -1,0 +1,205 @@
+.ai-config-panel {
+  background: #f8f9fa;
+  border: 1px solid #e9ecef;
+  border-radius: 8px;
+  margin: 16px 0;
+  overflow: hidden;
+}
+
+.ai-config-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  background: #ffffff;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.ai-config-header:hover {
+  background: #f1f3f4;
+}
+
+.ai-config-header h3 {
+  margin: 0;
+  color: #2c3e50;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.expand-icon {
+  transition: transform 0.2s;
+  color: #6c757d;
+  font-size: 12px;
+}
+
+.expand-icon.expanded {
+  transform: rotate(180deg);
+}
+
+.ai-config-content {
+  padding: 16px;
+  border-top: 1px solid #e9ecef;
+  background: #ffffff;
+}
+
+.config-section {
+  margin-bottom: 16px;
+}
+
+.config-row {
+  display: flex;
+  gap: 16px;
+}
+
+.config-row .config-section {
+  flex: 1;
+}
+
+.config-section label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 500;
+  color: #495057;
+  font-size: 14px;
+}
+
+.config-section input,
+.config-section select {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #ced4da;
+  border-radius: 4px;
+  font-size: 14px;
+  transition: border-color 0.2s;
+}
+
+.config-section input:focus,
+.config-section select:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+}
+
+.config-section input[type="range"] {
+  padding: 0;
+  height: 6px;
+  background: #dee2e6;
+  outline: none;
+  border: none;
+  border-radius: 3px;
+}
+
+.config-section input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  background: #007bff;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.config-section input[type="range"]::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  background: #007bff;
+  border-radius: 50%;
+  cursor: pointer;
+  border: none;
+}
+
+.config-section span {
+  margin-left: 8px;
+  font-size: 14px;
+  color: #6c757d;
+  min-width: 30px;
+  display: inline-block;
+}
+
+.config-info {
+  background: #e3f2fd;
+  padding: 12px;
+  border-radius: 6px;
+  margin: 16px 0;
+}
+
+.config-info h4 {
+  margin: 0 0 8px 0;
+  color: #1976d2;
+  font-size: 14px;
+}
+
+.config-info ul {
+  margin: 0;
+  padding-left: 20px;
+  color: #424242;
+}
+
+.config-info li {
+  margin-bottom: 4px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.config-info strong {
+  color: #1976d2;
+}
+
+.api-presets {
+  margin-top: 16px;
+}
+
+.api-presets h4 {
+  margin: 0 0 12px 0;
+  color: #495057;
+  font-size: 14px;
+}
+
+.preset-buttons {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.preset-buttons button {
+  padding: 8px 16px;
+  border: 1px solid #ced4da;
+  background: #ffffff;
+  color: #495057;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: all 0.2s;
+}
+
+.preset-buttons button:hover {
+  background: #f8f9fa;
+  border-color: #adb5bd;
+}
+
+.preset-buttons button.active {
+  background: #007bff;
+  color: #ffffff;
+  border-color: #007bff;
+}
+
+.preset-buttons button.active:hover {
+  background: #0056b3;
+  border-color: #0056b3;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .config-row {
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  .preset-buttons {
+    flex-direction: column;
+  }
+  
+  .preset-buttons button {
+    width: 100%;
+  }
+}

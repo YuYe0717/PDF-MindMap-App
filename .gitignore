@@ -1,0 +1,77 @@
+# 依赖
+node_modules/
+package-lock.json
+
+# 构建输出
+dist/
+release/
+*.tsbuildinfo
+
+# 日志文件
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+*.log
+
+# 操作系统
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+
+# 环境变量
+.env
+.env.local
+.env.*.local
+
+# 临时文件
+*.tmp
+*.temp
+.cache/
+
+# Electron
+out/
+
+# 测试覆盖率
+coverage/
+*.lcov
+.nyc_output/
+
+# 调试
+.vscode-test/
+
+# 本地配置（可选）
+*.local.bat
+
+# Windows 特定
+$RECYCLE.BIN/
+ehthumbs.db
+
+# macOS 特定
+.AppleDouble
+.LSOverride
+._*
+
+# 打包文件（太大）
+*.dmg
+*.pkg
+*.deb
+*.rpm
+*.exe
+*.msi
+*.zip
+*.tar.gz
+
+# 用户上传的文件（如果有）
+uploads/
+temp/
