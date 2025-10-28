@@ -1,0 +1,131 @@
+/* 文件上传组件样式 */
+
+.file-upload-container {
+  width: 100%;
+  max-width: 600px;
+}
+
+.file-upload-area {
+  position: relative;
+  border: 2px dashed var(--border-color);
+  border-radius: var(--radius-lg);
+  background: var(--bg-primary);
+  padding: var(--spacing-xl);
+  text-align: center;
+  cursor: pointer;
+  transition: var(--transition);
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.file-upload-area:hover {
+  border-color: var(--primary-color);
+  background: var(--bg-hover);
+}
+
+.file-upload-area.dragging {
+  border-color: var(--primary-color);
+  background: rgba(66, 133, 244, 0.05);
+  transform: scale(1.02);
+}
+
+.file-upload-area.loading {
+  cursor: wait;
+  pointer-events: none;
+}
+
+.upload-icon {
+  margin-bottom: var(--spacing-lg);
+}
+
+.upload-icon svg {
+  color: var(--primary-color);
+  stroke-width: 2;
+}
+
+.upload-text h3 {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: var(--spacing-sm);
+}
+
+.upload-text p {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-bottom: var(--spacing-xs);
+}
+
+.upload-text .file-name {
+  color: var(--primary-color);
+  font-weight: 500;
+  word-break: break-all;
+  padding: 0 var(--spacing-md);
+}
+
+.upload-text .hint {
+  font-size: 12px;
+  color: var(--text-secondary);
+  opacity: 0.7;
+  margin-top: var(--spacing-md);
+}
+
+/* 文件信息 */
+.file-info {
+  margin-top: var(--spacing-md);
+  background: var(--bg-primary);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  font-size: 14px;
+}
+
+.info-item .label {
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.info-item .value {
+  color: var(--text-primary);
+  flex: 1;
+  word-break: break-all;
+}
+
+/* 拖拽动画 */
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.file-upload-area.dragging .upload-icon {
+  animation: bounce 0.6s ease-in-out infinite;
+}
+
+/* 响应式 */
+@media (max-width: 640px) {
+  .file-upload-area {
+    min-height: 250px;
+    padding: var(--spacing-lg);
+  }
+
+  .upload-text h3 {
+    font-size: 18px;
+  }
+
+  .upload-text p {
+    font-size: 13px;
+  }
+}
